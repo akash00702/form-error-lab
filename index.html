@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Form Error Lab</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">Interaction demo</p>
+    <h1>Form Error Lab</h1>
+    <p>Try submitting a workshop registration without filling anything in. Only use sample values; nothing is sent or saved.</p>
+    <noscript>Enable JavaScript to try this local demo.</noscript>
+  </header>
+  <form id="registration" novalidate autocomplete="off">
+    <section id="error-summary" tabindex="-1" aria-labelledby="summary-heading" hidden>
+      <h2 id="summary-heading"></h2>
+      <ul id="error-list"></ul>
+    </section>
+    <div>
+      <label for="name">Display name (required)</label>
+      <input id="name" maxlength="80" placeholder="e.g. River" required>
+      <p id="name-error" class="error" hidden></p>
+    </div>
+    <div>
+      <label for="email">Email (required)</label>
+      <input id="email" type="email" maxlength="254" placeholder="e.g. river@example.com" required>
+      <p id="email-error" class="error" hidden></p>
+    </div>
+    <div>
+      <label for="workshop">Workshop (required)</label>
+      <select id="workshop" required>
+        <option value="">Choose a workshop</option>
+        <option value="layout">Responsive layout</option>
+        <option value="javascript">JavaScript basics</option>
+        <option value="accessibility">Accessible forms</option>
+      </select>
+      <p id="workshop-error" class="error" hidden></p>
+    </div>
+    <button id="submit" type="submit" disabled>Check registration</button>
+    <p id="status" role="status"></p>
+  </form>
+</main>
+</body>
+</html>
